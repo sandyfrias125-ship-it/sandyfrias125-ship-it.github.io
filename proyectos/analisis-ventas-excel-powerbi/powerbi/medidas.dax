@@ -1,0 +1,33 @@
+-- Medidas DAX del modelo (tablas: Ventas, Clientes, Productos, Oportunidades, Calendario).
+-- SIN PROBAR en Power BI Desktop desde este entorno: la logica se valido con pandas
+-- (ventas totales 289.472.615; margen 134.540.715). Verifica que tus tarjetas den esos valores.
+
+-- Columnas calculadas en la tabla Ventas
+Importe = Ventas[cantidad] * RELATED(Productos[precio_lista]) * (1 - Ventas[descuento])
+Margen  = Ventas[Importe] - Ventas[cantidad] * RELATED(Productos[costo_unitario])
+
+-- Tabla de calendario (Modelado > Nueva tabla)
+Calendario = ADDCOLUMNS(
+    CALENDAR(DATE(2026,1,1), DATE(2026,12,31)),
+    "Año", YEAR([Date]),
+    "MesNum", MONTH([Date]),
+    "Mes", FORMAT([Date], "mmm")
+)
+
+-- Medidas
+Ventas Totales = SUM(Ventas[Importe])
+Margen Bruto = SUM(Ventas[Margen])
+Margen % = DIVIDE([Margen Bruto], [Ventas Totales])
+N Ventas = COUNTROWS(Ventas)
+Ticket Promedio = DIVIDE([Ventas Totales], [N Ventas])
+Clientes Activos = DISTINCTCOUNT(Ventas[cliente_id])
+Ventas Mes Anterior = CALCULATE([Ventas Totales], DATEADD(Calendario[Date], -1, MONTH))
+Variacion Mensual % = DIVIDE([Ventas Totales] - [Ventas Mes Anterior], [Ventas Mes Anterior])
+Ventas Acumuladas = CALCULATE([Ventas Totales], DATESYTD(Calendario[Date]))
+
+-- CRM
+Oportunidades Ganadas = CALCULATE(COUNTROWS(Oportunidades), Oportunidades[etapa] = "Ganada")
+Oportunidades Perdidas = CALCULATE(COUNTROWS(Oportunidades), Oportunidades[etapa] = "Perdida")
+Tasa de Cierre = DIVIDE([Oportunidades Ganadas], [Oportunidades Ganadas] + [Oportunidades Perdidas])
+Pipeline Abierto = CALCULATE(SUM(Oportunidades[valor_estimado]),
+    Oportunidades[etapa] IN {"Prospecto","Calificado","Propuesta","Negociación"})

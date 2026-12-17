@@ -1,0 +1,21 @@
+producto_id,producto,categoria,precio_lista,costo_unitario
+P01,Licencia básica,Software,4500,1200
+P02,Licencia profesional,Software,9800,2600
+P03,Licencia empresarial,Software,21000,6000
+P04,Módulo de reportes,Software,6200,1500
+P05,Módulo de facturación,Software,7400,1900
+P06,Laptop estándar,Hardware,38000,31000
+P07,Laptop avanzada,Hardware,62000,51000
+P08,Impresora multifunción,Hardware,14500,11000
+P09,Router empresarial,Hardware,8200,5900
+P10,Monitor 24 pulgadas,Hardware,9600,7000
+P11,Instalación y configuración,Servicios,5200,2200
+P12,Migración de datos,Servicios,16000,7500
+P13,Capacitación (grupo),Servicios,12000,4800
+P14,Consultoría (8 horas),Servicios,24000,9500
+P15,Auditoría de seguridad,Servicios,30000,12500
+P16,Plan de soporte mensual,Soporte,3500,1300
+P17,Plan de soporte anual,Soporte,36000,13000
+P18,Soporte por incidente,Soporte,1800,700
+P19,Mantenimiento preventivo,Soporte,4200,1600
+P20,Monitoreo remoto,Soporte,5200,1900

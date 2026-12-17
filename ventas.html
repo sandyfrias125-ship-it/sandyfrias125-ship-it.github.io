@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis de ventas y clientes (CRM) · Sandy Ferreras</title>
+<meta name="description" content="Caso de estudio: libro de Excel con fórmulas, indicadores, Top 10 y pipeline de CRM, más kit de Power BI con DAX y Power Query.">
+<meta property="og:title" content="Análisis de ventas y clientes (CRM) · Sandy Ferreras">
+<meta property="og:description" content="Caso de estudio: libro de Excel con fórmulas, indicadores, Top 10 y pipeline de CRM, más kit de Power BI con DAX y Power Query.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandyfrias125-ship-it.github.io/ventas.html">
+<link rel="canonical" href="https://sandyfrias125-ship-it.github.io/ventas.html">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html">Sandy Ferreras</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="laboratorio.html">Laboratorio</a><a href="habilidades.html">Habilidades</a><a href="sobre-mi.html">Sobre mí</a></nav></div></header>
+<main id="contenido">
+<div class="hero small"><div class="wrap"><small>Caso de estudio · Excel · Power Query · DAX</small><h1>Análisis de ventas y clientes (CRM)</h1><p>Excel con fórmulas verificadas y un kit de Power BI, sobre datos sintéticos.</p></div></div>
+<section><div class="wrap"><div class="crumbs"><a href="proyectos.html">Proyectos</a> / <a href="ventas.html">Ventas y CRM</a></div>
+<h2>El problema</h2>
+<p>Un equipo comercial quiere saber <strong>cuánto vende, qué productos y clientes lo sostienen, qué margen deja y cómo va su embudo de oportunidades</strong>. Armé un libro de Excel que responde esas preguntas con fórmulas que se recalculan y un kit para llevar el análisis a Power BI.</p>
+<p class="note"><strong>Los datos son 100 % sintéticos</strong> (generador con semilla fija): 500 clientes, 20 productos, 6.000 ventas de 2026 y 400 oportunidades de CRM. No representan personas ni empresas reales, así que los hallazgos describen el método, no un negocio real.</p>
+</div></section><section class=alt><div class="wrap">
+<h2>Qué contiene el libro de Excel</h2>
+<ul class="clean">
+<li><strong>Tablas de Excel</strong> (ventas, clientes, productos, oportunidades) con columnas calculadas: segmento y canal con <code>INDICE + COINCIDIR</code>, categoría, precio y costo con <code>BUSCARV</code>, importe y margen.</li>
+<li><strong>Hoja Resumen</strong> con <code>SUMIFS</code>, <code>COUNTIFS</code>, <code>SUMPRODUCT</code> y <code>LARGE</code>: indicadores, ventas por mes, categoría, segmento y canal, Top 10 de clientes y pipeline del CRM.</li>
+<li><strong>BUSCARX frente a BUSCARV</strong>: la misma consulta con tres métodos, en una hoja de ejemplos.</li>
+<li><strong>Control interno</strong>: una celda confirma que el total mensual iguala el total de ventas.</li></ul>
+<div class="stats"><div class="stat"><b>49.642</b><span>fórmulas, 0 errores al recalcular</span></div><div class="stat"><b>289,5 M</b><span>ventas totales (RD$)</span></div><div class="stat"><b>46,5 %</b><span>margen bruto</span></div><div class="stat"><b>48,9 %</b><span>tasa de cierre del CRM</span></div></div>
+</div></section><section><div class="wrap">
+<h2>Lo que muestran los datos (de ejemplo)</h2>
+<figure><img class="fig" src="assets/ventas_por_mes.png" alt="Barras de ventas por mes de 2026; diciembre llega solo hasta el día 15" loading="lazy"><figcaption>Ventas por mes. Diciembre está incompleto.</figcaption></figure>
+<figure><img class="fig" src="assets/ventas_por_categoria.png" alt="Barras de ventas por categoría: Hardware, Servicios, Soporte y Software" loading="lazy"><figcaption>Hardware y Servicios concentran más de la mitad de las ventas.</figcaption></figure>
+<ul class="clean">
+<li><strong>Hardware</strong> vende más (98,1 M), pero <strong>Software</strong> es la categoría menor (41,8 M).</li>
+<li>La <strong>mediana empresa</strong> y el segmento <strong>corporativo</strong> aportan 214 de los 289 M.</li>
+<li>De las oportunidades cerradas, ganó el 48,9 % (87 de 178); el pipeline abierto suma RD$ 11,97 M.</li></ul>
+<p class="note">Las cifras salen de datos inventados con reglas simples: sirven para mostrar el análisis, no para sacar conclusiones de negocio.</p>
+</div></section><section class=alt><div class="wrap">
+<h2>Verificación</h2>
+<p>El libro se recalculó en LibreOffice sin errores y sus totales se compararon con un cálculo independiente en pandas: ventas, margen, categorías, segmentos, canales, Top 10 y etapas del CRM coinciden.</p>
+<h2 style="margin-top:28px">Lo que falta (a propósito, sin adornos)</h2>
+<ul class="clean">
+<li><strong>No hay tablas dinámicas ni consultas de Power Query</strong> dentro del libro: se crean desde la interfaz de Excel. Incluí una guía con los pasos.</li>
+<li><strong>No hay archivo .pbix.</strong> El kit de Power BI trae el modelo, las medidas DAX y el código M, pero <strong>no se probaron en Power BI Desktop</strong>; la lógica se verificó con pandas.</li>
+<li><code>BUSCARX</code> exige Excel 2021 o Microsoft 365.</li></ul>
+<div class="btns"><a class="btn primary" href="https://github.com/sandyfrias125-ship-it/sandyfrias125-ship-it.github.io/tree/main/proyectos/analisis-ventas-excel-powerbi">Ver código, datos y libro</a><a class="btn dark" href="proyectos.html">Todos los proyectos</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><a href="https://github.com/sandyfrias125-ship-it">GitHub</a> · <a href="https://www.linkedin.com/in/sandy-ferreras-a202b5305">LinkedIn</a></p>
+<p>© 2026 Sandy Antonio Ferreras Frías · República Dominicana · Sitio estático en HTML y CSS</p></div></footer>
+
+</body>
+</html>
