@@ -1,0 +1,7 @@
+{
+ "solo_en_libro": 40,
+ "solo_en_banco": 25,
+ "diferencia_monto": 12,
+ "duplicados_en_libro": 18,
+ "fraccionamiento_bajo_umbral": 45
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel avanzado · Sandy Ferreras</title>
+<meta name="description" content="Tres proyectos de Excel avanzado: modelo de préstamos, conciliación y auditoría con Benford, y tablas dinámicas.">
+<meta property="og:title" content="Excel avanzado · Sandy Ferreras">
+<meta property="og:description" content="Tres proyectos de Excel avanzado: modelo de préstamos, conciliación y auditoría con Benford, y tablas dinámicas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandyfrias125-ship-it.github.io/excel.html">
+<link rel="canonical" href="https://sandyfrias125-ship-it.github.io/excel.html">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html">Sandy Ferreras</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="laboratorio.html">Laboratorio</a><a href="habilidades.html">Habilidades</a><a href="sobre-mi.html">Sobre mí</a></nav></div></header>
+<main id="contenido">
+<div class="hero small"><div class="wrap"><small>Proyectos de aprendizaje · Excel</small><h1>Excel avanzado</h1><p>Préstamos, auditoría y tablas dinámicas, verificados contra cálculos independientes.</p></div></div>
+<section><div class="wrap"><div class="crumbs"><a href="proyectos.html">Proyectos</a> / <a href="excel.html">Excel avanzado</a></div>
+<p class="sub">Tres libros de Excel con datos sintéticos, construidos para practicar lo que piden bancos y áreas de auditoría. Cada uno se verificó contra un cálculo independiente y dice lo que no hace.</p>
+<h2 id="prestamos">1. Modelo de préstamos con escenarios y costo real</h2>
+<p><strong>Problema:</strong> comparar ofertas de crédito por su costo real, no por la tasa anunciada.</p>
+<ul class="clean"><li>Amortización <strong>francesa o alemana</strong> elegida en una lista, con abono extra mensual que acorta el plazo.</li>
+<li><strong>Tasa efectiva real</strong> con comisión y seguro (<code>IRR</code>), cruzada con <code>RATE</code> como control.</li>
+<li>Sensibilidad de cuota e intereses por tasa y plazo, y comparación de tres ofertas con ranking.</li>
+<li>Nombres definidos, validación de datos, formato condicional y gráficos.</li></ul>
+<div class="stats"><div class="stat"><b>34.902,38</b><span>cuota de ejemplo (RD$), igual al cálculo independiente</span></div><div class="stat"><b>16,2 %</b><span>tasa real frente a 14,9 % sin cargos</span></div><div class="stat"><b>3 / 3</b><span>modos igualan una simulación en Python</span></div></div>
+<p class="note"><strong>Límites:</strong> tasa nominal/12; sin ITBIS, mora ni tasa variable. No es una oferta ni asesoría financiera.</p>
+</div></section><section class=alt><div class="wrap">
+<h2 id="auditoria">2. Conciliación bancaria y detección de anomalías</h2>
+<p><strong>Problema:</strong> cuadrar el libro contra el extracto del banco y señalar lo que merece revisión.</p>
+<ul class="clean"><li>Conciliación por referencia y monto con <code>COUNTIFS</code>, que soporta líneas repetidas y clasifica cada una: conciliado, duplicado, diferencia de monto o solo en un lado.</li>
+<li>Control de que la diferencia sin explicar sea <strong>cero</strong>.</li>
+<li>Atípicos por rango intercuartílico, pagos justo bajo un umbral de aprobación y <strong>ley de Benford</strong> con χ².</li></ul>
+<div class="stats"><div class="stat"><b>40 · 25 · 12 · 18</b><span>anomalías inyectadas y halladas exactamente</span></div><div class="stat"><b>0,00</b><span>diferencia sin explicar</span></div><div class="stat"><b>24.497</b><span>fórmulas, 0 errores</span></div></div>
+<p><strong>Un hallazgo honesto:</strong> Benford global <em>no</em> alertó (χ² 9,9 frente a 15,5), porque 45 pagos fraccionados pesan poco entre 3.063. Quien sí lo detectó fue la prueba de pagos bajo el umbral (razón 3,9). Ninguna prueba sola basta.</p>
+<p class="note"><strong>Límites:</strong> datos sintéticos con anomalías puestas a propósito; la conciliación exige referencia y monto exactos, y un caso real necesita tolerancias.</p>
+</div></section><section><div class="wrap">
+<h2 id="pivots">3. Tablas dinámicas sobre 6.000 ventas</h2>
+<p>Cuatro <strong>tablas dinámicas reales</strong>: categoría por segmento, ventas y margen por mes, resultado por canal, y segmento por categoría. Sus totales (ventas 289.472.615 y margen 134.540.715) coinciden con pandas.</p>
+<p class="note"><strong>Límites:</strong> las creé por programa con LibreOffice y no las abrí en Microsoft Excel, así que algunos rótulos pueden salir en inglés. No incluye segmentadores, gráficos dinámicos ni modelo de datos.</p>
+<h2 style="margin-top:28px">Lo que no incluyen</h2>
+<p>Macros (VBA), Power Query ni DAX en estos libros: el kit de Power BI está en el <a href="ventas.html">proyecto de ventas y CRM</a> y no se probó en Power BI Desktop.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/sandyfrias125-ship-it/sandyfrias125-ship-it.github.io/tree/main/proyectos/excel-avanzado">Ver libros, datos y código</a><a class="btn dark" href="proyectos.html">Todos los proyectos</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><a href="https://github.com/sandyfrias125-ship-it">GitHub</a> · <a href="https://www.linkedin.com/in/sandy-ferreras-a202b5305">LinkedIn</a></p>
+<p>© 2026 Sandy Antonio Ferreras Frías · República Dominicana · Sitio estático en HTML y CSS</p></div></footer>
+
+</body>
+</html>
