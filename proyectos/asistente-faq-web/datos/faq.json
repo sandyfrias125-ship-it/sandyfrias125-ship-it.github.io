@@ -1,0 +1,12 @@
+[
+ {"id":1,"pregunta":"¿Cómo abro una cuenta de ahorros?","respuesta":"Necesitas una identificación vigente y un comprobante de domicilio. Puedes iniciar la solicitud en línea y completarla en una sucursal."},
+ {"id":2,"pregunta":"¿Qué hago si pierdo mi tarjeta de débito?","respuesta":"Bloquea la tarjeta de inmediato desde la aplicación o llamando a la línea de atención, y solicita una reposición."},
+ {"id":3,"pregunta":"¿Cómo cambio mi contraseña de la banca en línea?","respuesta":"Entra a Configuración, elige Seguridad y selecciona Cambiar contraseña. Usa una clave larga y que no repitas en otros sitios."},
+ {"id":4,"pregunta":"¿Cuál es el horario de atención de las sucursales?","respuesta":"De lunes a viernes de 8:30 a. m. a 5:00 p. m. y sábados de 9:00 a. m. a 1:00 p. m. (horario de ejemplo)."},
+ {"id":5,"pregunta":"¿Cómo solicito un préstamo personal?","respuesta":"Puedes solicitarlo en línea o en una sucursal. Se evalúan tus ingresos, tu historial de crédito y tu capacidad de pago."},
+ {"id":6,"pregunta":"¿Cómo hago una transferencia a otro banco?","respuesta":"Desde la banca en línea elige Transferencias, agrega el beneficiario con su número de cuenta y confirma con tu segundo factor."},
+ {"id":7,"pregunta":"¿Cómo reconozco un correo falso que dice ser del banco?","respuesta":"El banco nunca te pide la clave ni códigos por correo o mensaje. Desconfía de enlaces con urgencia y entra siempre escribiendo la dirección oficial."},
+ {"id":8,"pregunta":"¿Cuáles son las comisiones de la cuenta corriente?","respuesta":"Las comisiones dependen del tipo de cuenta y se detallan en el tarifario publicado (en este ejemplo son datos ficticios)."},
+ {"id":9,"pregunta":"¿Cómo activo la verificación en dos pasos?","respuesta":"En Seguridad de la aplicación activa el segundo factor y registra tu teléfono. Te pedirá un código en cada operación sensible."},
+ {"id":10,"pregunta":"¿Cómo pago mi tarjeta de crédito?","respuesta":"Puedes pagarla desde la banca en línea, en cajeros o en sucursal. Pagar el total evita intereses."}
+]

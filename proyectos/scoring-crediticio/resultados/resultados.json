@@ -1,0 +1,81 @@
+{
+  "filas": 20000,
+  "tasa_incumplimiento": 0.1227,
+  "entrenamiento": 14170,
+  "prueba": 5830,
+  "modelos": {
+    "Regresion logistica": {
+      "AUC": 0.706,
+      "Gini": 0.411,
+      "KS": 0.326,
+      "PSI_entrenamiento_vs_prueba": 0.0027
+    },
+    "Gradient Boosting": {
+      "AUC": 0.692,
+      "Gini": 0.383,
+      "KS": 0.297,
+      "PSI_entrenamiento_vs_prueba": 0.0022
+    }
+  },
+  "calibracion_deciles": [
+    {
+      "decil": 1,
+      "pd_media": 0.0289,
+      "tasa_real": 0.0326
+    },
+    {
+      "decil": 2,
+      "pd_media": 0.0464,
+      "tasa_real": 0.0395
+    },
+    {
+      "decil": 3,
+      "pd_media": 0.0598,
+      "tasa_real": 0.0583
+    },
+    {
+      "decil": 4,
+      "pd_media": 0.0739,
+      "tasa_real": 0.0892
+    },
+    {
+      "decil": 5,
+      "pd_media": 0.0891,
+      "tasa_real": 0.1012
+    },
+    {
+      "decil": 6,
+      "pd_media": 0.1067,
+      "tasa_real": 0.0909
+    },
+    {
+      "decil": 7,
+      "pd_media": 0.1283,
+      "tasa_real": 0.1578
+    },
+    {
+      "decil": 8,
+      "pd_media": 0.157,
+      "tasa_real": 0.187
+    },
+    {
+      "decil": 9,
+      "pd_media": 0.2014,
+      "tasa_real": 0.2041
+    },
+    {
+      "decil": 10,
+      "pd_media": 0.3141,
+      "tasa_real": 0.3139
+    }
+  ],
+  "coeficientes_estandarizados": {
+    "edad": -0.151,
+    "ingreso_mensual": -0.343,
+    "deuda_ingreso": 0.483,
+    "antiguedad_empleo": -0.221,
+    "atrasos_12m": 0.38,
+    "utilizacion_tarjeta": 0.283,
+    "monto_prestamo": 0.462
+  }
+}

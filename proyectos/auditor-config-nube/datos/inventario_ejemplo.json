@@ -1,0 +1,15 @@
+{
+ "almacenamiento": [
+  {"nombre": "respaldos-prod", "acceso_publico": false, "cifrado": true, "versionado": true},
+  {"nombre": "sitio-estatico", "acceso_publico": true, "cifrado": false, "versionado": false},
+  {"nombre": "logs-app", "acceso_publico": false, "cifrado": true, "versionado": false}],
+ "grupos_seguridad": [
+  {"nombre": "sg-web", "reglas_entrada": [{"puerto": 443, "origen": "0.0.0.0/0"}, {"puerto": 80, "origen": "0.0.0.0/0"}]},
+  {"nombre": "sg-admin", "reglas_entrada": [{"puerto": 22, "origen": "0.0.0.0/0"}, {"puerto": 8080, "origen": "0.0.0.0/0"}]},
+  {"nombre": "sg-interno", "reglas_entrada": [{"puerto": 5432, "origen": "10.0.0.0/16"}]}],
+ "usuarios": [
+  {"nombre": "ana.ti", "consola": true, "mfa": true, "politica_admin_total": false, "clave_acceso_dias": 30},
+  {"nombre": "pedro.dev", "consola": true, "mfa": false, "politica_admin_total": true, "clave_acceso_dias": 200}],
+ "volumenes": [{"nombre": "vol-datos-01", "cifrado": false}, {"nombre": "vol-so-01", "cifrado": true}],
+ "bases_datos": [{"nombre": "bd-clientes", "publica": false, "respaldos_dias": 14}, {"nombre": "bd-pruebas", "publica": true, "respaldos_dias": 1}]
+}
