@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detección de transacciones anómalas · Sandy Ferreras</title>
+<meta name="description" content="Caso de estudio con simulador: modelo supervisado frente a no supervisado para detectar fraude con revisión limitada.">
+<meta property="og:title" content="Detección de transacciones anómalas · Sandy Ferreras">
+<meta property="og:description" content="Caso de estudio con simulador: modelo supervisado frente a no supervisado para detectar fraude con revisión limitada.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandyfrias125-ship-it.github.io/anomalias.html">
+<link rel="canonical" href="https://sandyfrias125-ship-it.github.io/anomalias.html">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html">Sandy Ferreras</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="laboratorio.html">Laboratorio</a><a href="habilidades.html">Habilidades</a><a href="sobre-mi.html">Sobre mí</a></nav></div></header>
+<main id="contenido">
+<div class="hero small"><div class="wrap"><small>Caso de estudio · Python · scikit-learn</small><h1>Detección de transacciones anómalas para auditoría</h1><p>Machine Learning evaluado con criterio: cuántos fraudes se encuentran con los casos que realmente se pueden revisar.</p></div></div>
+<section><div class="wrap"><div class="crumbs"><a href="proyectos.html">Proyectos</a> / <a href="anomalias.html">Detección de anomalías</a></div>
+<h2>El problema</h2>
+<p>En auditoría y en control de riesgos no se puede revisar todo. Si un equipo solo puede revisar una fracción de las transacciones, la pregunta útil no es «¿qué tan exacto es el modelo?», sino <strong>«¿cuántos fraudes encuentro con los casos que sí puedo revisar, y cuánto me cuesta en falsas alarmas?»</strong></p>
+<h2 style="margin-top:28px">Los datos</h2>
+<p><a href="https://www.openml.org/d/1597">Credit Card Fraud Detection (ULB)</a>: 284.807 transacciones de dos días de septiembre de 2013, con 492 fraudes (0,173 %). Las variables V1–V28 están anonimizadas (PCA). Se usó un 70 % para entrenar y un 30 % para probar (85.443 transacciones y 148 fraudes).</p>
+<h2 style="margin-top:28px">Método</h2>
+<ul class="clean"><li><strong>Isolation Forest</strong> (no supervisado): marca lo «raro» sin usar etiquetas.</li><li><strong>Regresión logística</strong> (supervisada, con pesos por clase): referencia.</li><li>Evaluación con PR-AUC y con <em>revisión limitada</em>, no con exactitud.</li></ul>
+</div></section><section class=alt><div class="wrap">
+<h2>Simulador: ¿qué pasa si el equipo revisa más o menos casos?</h2>
+<p class="sub">Mueve el control. Los números salen de los modelos reales sobre los datos de prueba.</p>
+<div class="sim" id="simulador">
+<label for="rango"><strong>Fracción de transacciones revisadas</strong></label>
+<input id="rango" type="range" min="0" max="11" step="1" value="6" aria-describedby="ayuda">
+<p id="ayuda" class="note">De 0,05 % a 5 % de las transacciones, ordenadas de mayor a menor riesgo.</p>
+<div class="salida" aria-live="polite">Cargando…</div>
+</div>
+<noscript><p class="note">El simulador necesita JavaScript. Resultados clave: al revisar el 1 %, el supervisado halla 126 de 148 fraudes (85 %) y el no supervisado 95 (64 %).</p></noscript>
+</div></section><section><div class="wrap">
+<h2>Resultados</h2>
+<div class="tablewrap"><table><thead><tr><th>Modelo</th><th>PR-AUC</th><th>ROC-AUC</th><th>Fraudes hallados revisando el 1 % (854 casos)</th></tr></thead><tbody>
+<tr><td>Azar</td><td>0,002</td><td>0,5</td><td>≈ 1 de 148</td></tr>
+<tr><td>Isolation Forest (no supervisado)</td><td>0,188</td><td>0,947</td><td>95 (64 %), precisión 11,1 %</td></tr>
+<tr><td><strong>Regresión logística (supervisada)</strong></td><td><strong>0,704</strong></td><td>0,970</td><td><strong>126 (85 %)</strong>, precisión 14,8 %</td></tr></tbody></table></div>
+<figure><img class="fig" src="assets/curva_precision_recall.png" alt="Curva precision-recall: la regresión logística supera ampliamente a Isolation Forest" loading="lazy"><figcaption>Curva precision-recall sobre los datos de prueba.</figcaption></figure>
+<h2 style="margin-top:28px">Evaluación crítica</h2>
+<ul class="clean">
+<li><strong>La exactitud engaña:</strong> decir que todo es legítimo acierta el 99,83 % y no encuentra ningún fraude.</li>
+<li><strong>El ROC-AUC es optimista con pocos fraudes:</strong> Isolation Forest tiene 0,947, pero su PR-AUC es solo 0,188.</li>
+<li><strong>Falsas alarmas:</strong> incluso el mejor modelo acierta 1 de cada ~7 alertas al revisar el 1 %.</li>
+<li><strong>Fraudes que se escapan:</strong> 22 de 148 quedan fuera del 1 %. Su monto medio (253,42) supera al de los detectados (109,02), pero con tan pocos casos no es una conclusión firme.</li>
+</ul>
+<p class="note"><strong>Limitaciones:</strong> solo dos días de datos; la división fue aleatoria (en la vida real se entrena con el pasado y se prueba con el futuro); las variables están anonimizadas y no se pueden interpretar; las etiquetas reales llegan tarde en producción. Es un proyecto de aprendizaje, no un sistema en producción.</p>
+<div class="btns"><a class="btn primary" href="https://github.com/sandyfrias125-ship-it/deteccion-anomalias-auditoria">Ver código y README</a><a class="btn dark" href="proyectos.html">Todos los proyectos</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><a href="https://github.com/sandyfrias125-ship-it">GitHub</a> · <a href="https://www.linkedin.com/in/sandy-ferreras-a202b5305">LinkedIn</a></p>
+<p>© 2026 Sandy Antonio Ferreras Frías · República Dominicana · Sitio estático en HTML y CSS</p></div></footer>
+<script src="assets/simulador.js"></script>
+</body>
+</html>

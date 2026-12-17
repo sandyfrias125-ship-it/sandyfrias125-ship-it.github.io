@@ -1,0 +1,14 @@
+{
+  "total": 207,
+  "validas": 200,
+  "rechazadas": 7,
+  "por_motivo": {
+    "monto: mayor que 1000000": 1,
+    "cuenta: vacio": 1,
+    "tipo: valor no permitido": 1,
+    "fecha: fecha invalida": 1,
+    "monto: no numerico": 1,
+    "monto: menor que 0.01": 1,
+    "id: duplicado": 1
+  }
+}

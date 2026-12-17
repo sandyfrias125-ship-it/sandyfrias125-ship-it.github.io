@@ -1,0 +1,2 @@
+203.0.113.50     20 fallos desde 09:15:00  [POSIBLE COMPROMISO]
+198.51.100.23    10 fallos desde 10:40:00  [sospechosa]

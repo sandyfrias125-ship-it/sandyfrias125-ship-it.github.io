@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio · Sandy Ferreras</title>
+<meta name="description" content="Dos herramientas en Python con pruebas automáticas: validador de calidad de datos y detector de fuerza bruta en registros.">
+<meta property="og:title" content="Laboratorio · Sandy Ferreras">
+<meta property="og:description" content="Dos herramientas en Python con pruebas automáticas: validador de calidad de datos y detector de fuerza bruta en registros.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandyfrias125-ship-it.github.io/laboratorio.html">
+<link rel="canonical" href="https://sandyfrias125-ship-it.github.io/laboratorio.html">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html">Sandy Ferreras</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html">Proyectos</a><a href="laboratorio.html" aria-current="page">Laboratorio</a><a href="habilidades.html">Habilidades</a><a href="sobre-mi.html">Sobre mí</a></nav></div></header>
+<main id="contenido">
+<div class="hero small"><div class="wrap"><h1>Laboratorio</h1><p>Herramientas pequeñas, con pruebas automáticas, para practicar calidad de datos y seguridad.</p></div></div>
+<section><div class="wrap">
+<p class="note">Dos herramientas pequeñas en Python, con pruebas automáticas (<code>pytest</code>), hechas para practicar calidad de datos y seguridad. Los datos de ejemplo son sintéticos.</p>
+<h2 id="validador">Validador de calidad de datos para CSV</h2>
+<p>Aplica reglas declarativas a un archivo y genera un reporte de filas válidas y rechazadas con su motivo, como el que se necesita antes de generar un reporte regulatorio.</p>
+<pre><code>REGLAS = [
+    Regla("id", obligatorio=True, unico=True),
+    Regla("monto", obligatorio=True, minimo=0.01, maximo=1_000_000),
+    Regla("tipo", permitidos=["deposito", "retiro", "transferencia"]),
+    Regla("fecha", formato_fecha="%Y-%m-%d"),
+]
+resultado = validar(pd.read_csv("transacciones.csv", dtype=str), REGLAS)</code></pre>
+<div class="stats"><div class="stat"><b>8 / 8</b><span>pruebas pasan</span></div><div class="stat"><b>207</b><span>filas de ejemplo</span></div><div class="stat"><b>200</b><span>válidas</span></div><div class="stat"><b>7</b><span>rechazadas, cada una con su motivo</span></div></div>
+<p><a href="https://github.com/sandyfrias125-ship-it/sandyfrias125-ship-it.github.io/tree/main/proyectos/validador-calidad-datos">Ver código y pruebas →</a></p>
+<p class="note"><strong>Limitaciones:</strong> reglas solo por columna (no entre columnas), carga el archivo completo en memoria y los datos son de ejemplo.</p>
+</div></section><section class=alt><div class="wrap">
+<h2 id="detector">Detector de fuerza bruta en registros de autenticación</h2>
+<p>Lee registros tipo SSH y usa una <strong>ventana deslizante</strong> para detectar IP con muchos fallos en poco tiempo. Si después de la ráfaga hubo un inicio de sesión exitoso desde la misma IP, lo marca como <strong>posible compromiso</strong>.</p>
+<pre><code>$ python src/detector.py datos/auth_ejemplo.log
+203.0.113.50     20 fallos desde 09:15:00  [POSIBLE COMPROMISO]
+198.51.100.23    10 fallos desde 10:40:00  [sospechosa]</code></pre>
+<div class="stats"><div class="stat"><b>8 / 8</b><span>pruebas pasan</span></div><div class="stat"><b>2</b><span>ataques simulados detectados</span></div><div class="stat"><b>0</b><span>falsos positivos en el tráfico normal del ejemplo</span></div></div>
+<p><a href="https://github.com/sandyfrias125-ship-it/sandyfrias125-ship-it.github.io/tree/main/proyectos/detector-fuerza-bruta">Ver código y pruebas →</a></p>
+<p class="note"><strong>Limitaciones:</strong> formato de registro fijo, sin geolocalización ni listas de reputación, y no detecta ataques distribuidos (muchas IP con pocos intentos cada una). Es un proyecto de aprendizaje.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p><a href="https://github.com/sandyfrias125-ship-it">GitHub</a> · <a href="https://www.linkedin.com/in/sandy-ferreras-a202b5305">LinkedIn</a></p>
+<p>© 2026 Sandy Antonio Ferreras Frías · República Dominicana · Sitio estático en HTML y CSS</p></div></footer>
+
+</body>
+</html>

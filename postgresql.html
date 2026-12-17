@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de PostgreSQL · Sandy Ferreras</title>
+<meta name="description" content="Caso de estudio: ETL, optimización con índices, respaldo, replicación en streaming y failover en PostgreSQL 16.">
+<meta property="og:title" content="Laboratorio de PostgreSQL · Sandy Ferreras">
+<meta property="og:description" content="Caso de estudio: ETL, optimización con índices, respaldo, replicación en streaming y failover en PostgreSQL 16.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandyfrias125-ship-it.github.io/postgresql.html">
+<link rel="canonical" href="https://sandyfrias125-ship-it.github.io/postgresql.html">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav"><div class="wrap"><a class="logo" href="index.html">Sandy Ferreras</a><nav aria-label="Principal"><a href="index.html">Inicio</a><a href="proyectos.html" aria-current="page">Proyectos</a><a href="laboratorio.html">Laboratorio</a><a href="habilidades.html">Habilidades</a><a href="sobre-mi.html">Sobre mí</a></nav></div></header>
+<main id="contenido">
+<div class="hero small"><div class="wrap"><small>Caso de estudio · PostgreSQL 16 · Linux · Bash</small><h1>Administración de PostgreSQL</h1><p>ETL, optimización, respaldo y alta disponibilidad sobre 1.000.000 de registros sintéticos.</p></div></div>
+<section><div class="wrap"><div class="crumbs"><a href="proyectos.html">Proyectos</a> / <a href="postgresql.html">PostgreSQL</a></div>
+<h2>Qué cubre</h2>
+<p>Un laboratorio que repite el ciclo de trabajo de un DBA sobre una base transaccional simplificada (clientes, cuentas y transacciones). Todo corre con un script, <code>scripts/ejecutar_todo.sh</code>, y deja su salida real en <code>resultados/ejecucion.log</code>. Los datos son 100 % sintéticos.</p>
+<div class="tablewrap"><table><thead><tr><th>Etapa</th><th>Qué se hizo</th><th>Resultado real</th></tr></thead><tbody>
+<tr><td>Modelado y carga</td><td>3 tablas con claves foráneas y restricciones <code>CHECK</code>; datos con <code>generate_series</code></td><td>20.000 clientes · 40.000 cuentas · 1.000.000 de transacciones</td></tr>
+<tr><td>ETL y calidad</td><td>Tabla de preparación (<em>staging</em>), validación y rechazo con motivo</td><td>De 1.021 filas: 1.000 cargadas y <strong>21 rechazadas</strong> (5 motivos)</td></tr>
+<tr><td>Optimización</td><td><code>EXPLAIN (ANALYZE, BUFFERS)</code> antes y después de un índice compuesto</td><td><strong>35,1 ms → 0,076 ms</strong> (~460 veces)</td></tr>
+<tr><td>Respaldo</td><td><code>pg_dump -Fc</code> y <code>pg_restore</code> en otra base</td><td>Mismo número de filas y misma suma de montos en ambas</td></tr>
+<tr><td>Replicación</td><td><code>pg_basebackup</code> + replicación en streaming (asíncrona)</td><td>La réplica ve los datos nuevos y rechaza escrituras</td></tr>
+<tr><td>Failover</td><td>Se detiene el primario de golpe y se promueve la réplica</td><td>La réplica conserva 1.001.000 transacciones y acepta escrituras</td></tr></tbody></table></div>
+</div></section><section class=alt><div class="wrap">
+<h2>El índice, antes y después</h2>
+<p>Consulta típica: los movimientos de una cuenta en un rango de fechas.</p>
+<pre><code>-- ANTES (sin índice)
+Parallel Seq Scan on transacciones  (actual time=12.130..29.272 rows=4 loops=3)
+Execution Time: 35.099 ms
+
+CREATE INDEX idx_transacciones_cuenta_fecha ON transacciones (cuenta_id, fecha);
+
+-- DESPUÉS
+Bitmap Index Scan on idx_transacciones_cuenta_fecha  (actual time=0.026..0.026 rows=11)
+Execution Time: 0.076 ms</code></pre>
+<p class="note">El tiempo exacto depende de la máquina y de la ejecución; lo importante es la diferencia entre un recorrido de toda la tabla y un acceso por índice.</p>
+</div></section><section><div class="wrap">
+<h2>Limitaciones (a propósito)</h2>
+<ul class="clean">
+<li>La replicación es <strong>asíncrona</strong>: una caída podría perder la última transacción no replicada. Para cero pérdida haría falta replicación síncrona.</li>
+<li>El failover se hizo <strong>a mano</strong>. En producción se usaría una herramienta como Patroni.</li>
+<li>El acceso en modo <code>trust</code> es solo de laboratorio; en producción se usarían autenticación y TLS.</li>
+<li>Un <code>pg_dump</code> lógico sirve para este tamaño. Para recuperación a un punto en el tiempo (PITR) habría que archivar WAL.</li>
+<li>Todo corre en una sola máquina: es un laboratorio de aprendizaje, no un entorno de producción.</li></ul>
+<div class="btns"><a class="btn primary" href="https://github.com/sandyfrias125-ship-it/postgresql-alta-disponibilidad">Ver código y README</a><a class="btn dark" href="proyectos.html">Todos los proyectos</a></div></div></section>
+</main>
+<footer><div class="wrap"><p><a href="https://github.com/sandyfrias125-ship-it">GitHub</a> · <a href="https://www.linkedin.com/in/sandy-ferreras-a202b5305">LinkedIn</a></p>
+<p>© 2026 Sandy Antonio Ferreras Frías · República Dominicana · Sitio estático en HTML y CSS</p></div></footer>
+
+</body>
+</html>

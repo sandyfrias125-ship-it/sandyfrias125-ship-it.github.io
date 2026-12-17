@@ -1,0 +1,178 @@
+{
+ "transacciones_prueba": 85443,
+ "fraudes_prueba": 148,
+ "modelos": {
+  "no_supervisado": [
+   {
+    "fraccion": 0.0005,
+    "revisados": 42,
+    "fraudes": 19,
+    "recall": 0.128,
+    "precision": 0.452
+   },
+   {
+    "fraccion": 0.001,
+    "revisados": 85,
+    "fraudes": 32,
+    "recall": 0.216,
+    "precision": 0.376
+   },
+   {
+    "fraccion": 0.002,
+    "revisados": 170,
+    "fraudes": 45,
+    "recall": 0.304,
+    "precision": 0.265
+   },
+   {
+    "fraccion": 0.003,
+    "revisados": 256,
+    "fraudes": 53,
+    "recall": 0.358,
+    "precision": 0.207
+   },
+   {
+    "fraccion": 0.005,
+    "revisados": 427,
+    "fraudes": 66,
+    "recall": 0.446,
+    "precision": 0.155
+   },
+   {
+    "fraccion": 0.0075,
+    "revisados": 640,
+    "fraudes": 77,
+    "recall": 0.52,
+    "precision": 0.12
+   },
+   {
+    "fraccion": 0.01,
+    "revisados": 854,
+    "fraudes": 95,
+    "recall": 0.642,
+    "precision": 0.111
+   },
+   {
+    "fraccion": 0.015,
+    "revisados": 1281,
+    "fraudes": 102,
+    "recall": 0.689,
+    "precision": 0.08
+   },
+   {
+    "fraccion": 0.02,
+    "revisados": 1708,
+    "fraudes": 107,
+    "recall": 0.723,
+    "precision": 0.063
+   },
+   {
+    "fraccion": 0.03,
+    "revisados": 2563,
+    "fraudes": 117,
+    "recall": 0.791,
+    "precision": 0.046
+   },
+   {
+    "fraccion": 0.04,
+    "revisados": 3417,
+    "fraudes": 120,
+    "recall": 0.811,
+    "precision": 0.035
+   },
+   {
+    "fraccion": 0.05,
+    "revisados": 4272,
+    "fraudes": 122,
+    "recall": 0.824,
+    "precision": 0.029
+   }
+  ],
+  "supervisado": [
+   {
+    "fraccion": 0.0005,
+    "revisados": 42,
+    "fraudes": 34,
+    "recall": 0.23,
+    "precision": 0.81
+   },
+   {
+    "fraccion": 0.001,
+    "revisados": 85,
+    "fraudes": 72,
+    "recall": 0.486,
+    "precision": 0.847
+   },
+   {
+    "fraccion": 0.002,
+    "revisados": 170,
+    "fraudes": 119,
+    "recall": 0.804,
+    "precision": 0.7
+   },
+   {
+    "fraccion": 0.003,
+    "revisados": 256,
+    "fraudes": 123,
+    "recall": 0.831,
+    "precision": 0.48
+   },
+   {
+    "fraccion": 0.005,
+    "revisados": 427,
+    "fraudes": 123,
+    "recall": 0.831,
+    "precision": 0.288
+   },
+   {
+    "fraccion": 0.0075,
+    "revisados": 640,
+    "fraudes": 126,
+    "recall": 0.851,
+    "precision": 0.197
+   },
+   {
+    "fraccion": 0.01,
+    "revisados": 854,
+    "fraudes": 126,
+    "recall": 0.851,
+    "precision": 0.148
+   },
+   {
+    "fraccion": 0.015,
+    "revisados": 1281,
+    "fraudes": 127,
+    "recall": 0.858,
+    "precision": 0.099
+   },
+   {
+    "fraccion": 0.02,
+    "revisados": 1708,
+    "fraudes": 129,
+    "recall": 0.872,
+    "precision": 0.076
+   },
+   {
+    "fraccion": 0.03,
+    "revisados": 2563,
+    "fraudes": 132,
+    "recall": 0.892,
+    "precision": 0.052
+   },
+   {
+    "fraccion": 0.04,
+    "revisados": 3417,
+    "fraudes": 132,
+    "recall": 0.892,
+    "precision": 0.039
+   },
+   {
+    "fraccion": 0.05,
+    "revisados": 4272,
+    "fraudes": 132,
+    "recall": 0.892,
+    "precision": 0.031
+   }
+  ]
+ }
+}
